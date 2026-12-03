@@ -198,6 +198,9 @@ func main() {
 			return
 		}
 		// Default handler (hello page).
+		// Copy the shared data so per-request fields don't leak between
+		// concurrent requests.
+		data := data
 		data.AuthenticatedEmail = r.Header.Get("X-Goog-Authenticated-User-Email") // set when behind IAP
 		switch determineFormat(r) {
 		case "json":
